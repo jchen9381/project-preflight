@@ -2,15 +2,31 @@
 
 **先让真实反馈挑刺，再让 AI 开工。**
 
-[Agent Skills](https://agentskills.io/specification) 开放格式 · MIT License · v0.1.0
+[English README](README.en.md) · [最新版本 / Latest release](https://github.com/jchen9381/project-preflight/releases/latest)
+
+[Agent Skills](https://agentskills.io/specification) 开放格式 · MIT License · v0.2.0
 
 这不是一份事后检查清单，而是可以接在视频、编程、策划、教育及商业项目工作流第一步的 AI Skill。它把可查证的好评、差评、失败案例和规范转换成可执行的验收标准，并在制作前修正原方案、交付时复验。
 
-```text
-项目目标 → 对标调研 → 正反证据 → 验收标准
-                               ↓
-交付复验 ← 原工作流执行 ← 修改计划 + 开工判定
+![从调研证据到交付复验](docs/workflow.svg)
+
+### 30 秒上手 / Quick start
+
+```bash
+npx skills add jchen9381/project-preflight --skill project-preflight -a codex --copy
 ```
+
+Replace `codex` with `claude-code` or `opencode` for the intended client; check your selected targets in the interactive installer. See [skills CLI documentation](https://github.com/vercel-labs/skills) or use the manual install below. This is project-scoped by default; no change to all agents is required.
+
+Then ask your agent:
+
+> 使用 project-preflight：为我的项目先查找对标、整理好评和差评、拟定验收条件，挑刺并修订方案，然后开始。
+
+> Use project-preflight before building: find benchmarks and user feedback, set acceptance criteria, challenge the brief, revise it, then proceed.
+
+Choose quick / standard / deep mode. Ordinary tiny edits skip full external research. For persistent workflow activation, see [WORKFLOW.md](WORKFLOW.md); installation alone does not guarantee automatic activation.
+
+[真实案例：我们用自己的 Skill 给 v0.1.0 挑刺 → v0.2.0](skills/project-preflight/references/self-preflight.md)
 
 ### 适用场景
 
@@ -53,6 +69,10 @@ Project Preflight is a portable first-step skill for substantive projects. It re
 
 Read [SKILL.md](skills/project-preflight/SKILL.md), [reference domains](skills/project-preflight/references/domains.md), and [prior-art research](RESEARCH.md).
 
+### Why this instead of another brainstorming prompt?
+
+Customer research skills gather feedback; red-team skills attack assumptions. Project Preflight connects those outputs to testable **before-start and delivery** decisions, across coding and non-coding work. The skill can route to existing tools without requiring subscription, account or paid API. It explicitly caps normal research effort. [Comparison with prior art](RESEARCH.md).
+
 ### Validation and contribution
 
 ```sh
@@ -60,8 +80,10 @@ python -m unittest discover -s tests -v
 python skills/project-preflight/scripts/check_gate.py skills/project-preflight/assets/preflight-example.json
 ```
 
-Optional Python 3 checker validates machine-readable handoff structure and some gate consistency, not source authenticity or real-world quality. The skill itself is Markdown and requires no runtime dependency. See [EVALS.md](EVALS.md) for behavioral test prompts and expected outcomes; agent behavior can vary by model and tooling.
+Optional Python 3 checker validates machine-readable handoff structure and planning/delivery gate consistency, not source authenticity or real-world quality. The skill itself is Markdown and requires no runtime dependency. See [EVALS.md](EVALS.md) for behavioral test prompts and expected outcomes; agent behavior can vary by model and tooling.
 
 Share reproducible feedback via Issues (don't include personal data, secrets, or copyrighted full texts). See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 MIT licensed. Independent project; not endorsed by the referenced projects or AI clients.
+
+If this saves you rework on a real project, consider starring the repo or sharing a reproducible result in [Issues](https://github.com/jchen9381/project-preflight/issues).

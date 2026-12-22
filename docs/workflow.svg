@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="256" viewBox="0 0 960 256" role="img" aria-labelledby="title desc">
+<title id="title">Project Preflight: Evidence to execution</title><desc id="desc">Benchmark and feedback become criteria, a challenged and revised brief, then a decision and final recheck.</desc>
+<rect width="960" height="256" rx="20" fill="#101b2d"/>
+<text x="34" y="41" fill="#e6edf4" font-family="Arial,sans-serif" font-size="21" font-weight="bold">PROJECT PREFLIGHT</text>
+<text x="34" y="66" fill="#9fb6cf" font-family="Arial,sans-serif" font-size="14">Make real feedback part of the plan — before building.</text>
+<g font-family="Arial,sans-serif" fill="#e6edf4">
+<rect x="34" y="95" width="202" height="108" rx="12" fill="#1c2c45" stroke="#42688d"/>
+<text x="52" y="124" font-size="13" font-weight="bold" fill="#7dd3fc">01 / RESEARCH</text><text x="52" y="152" font-size="17" font-weight="bold">Benchmarks</text><text x="52" y="175" font-size="13" fill="#adbed0">Praise + complaints</text>
+<rect x="263" y="95" width="202" height="108" rx="12" fill="#1c2c45" stroke="#42688d"/>
+<text x="281" y="124" font-size="13" font-weight="bold" fill="#7dd3fc">02 / TRANSLATE</text><text x="281" y="152" font-size="17" font-weight="bold">Acceptance criteria</text><text x="281" y="175" font-size="13" fill="#adbed0">Evidence → tests</text>
+<rect x="492" y="95" width="202" height="108" rx="12" fill="#1c2c45" stroke="#42688d"/>
+<text x="510" y="124" font-size="13" font-weight="bold" fill="#7dd3fc">03 / CHALLENGE</text><text x="510" y="152" font-size="17" font-weight="bold">Revise the brief</text><text x="510" y="175" font-size="13" fill="#adbed0">Pre-mortem + decision</text>
+<rect x="721" y="95" width="205" height="108" rx="12" fill="#143b3c" stroke="#55c6ba"/>
+<text x="739" y="124" font-size="13" font-weight="bold" fill="#9debdc">04 / EXECUTE</text><text x="739" y="152" font-size="17" font-weight="bold">Build + verify</text><text x="739" y="175" font-size="13" fill="#adbed0">Recheck the same tests</text>
+<path d="M239 149h19m-7 -7 7 7-7 7M468 149h19m-7 -7 7 7-7 7M697 149h19m-7 -7 7 7-7 7" stroke="#7dd3fc" stroke-width="2" fill="none"/>
+<text x="34" y="231" fill="#9fb6cf" font-size="12">QUICK / STANDARD / DEEP · NO REQUIRED PAID API · AGENT SKILLS FORMAT</text>
+</g></svg>

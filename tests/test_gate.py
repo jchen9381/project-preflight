@@ -1,5 +1,8 @@
 import importlib.util
 import unittest
+import re
+import tempfile
+import shutil
 from pathlib import Path
 
 p = Path(__file__).parents[1] / "skills/project-preflight/scripts/check_gate.py"
@@ -35,4 +38,30 @@ class GateTests(unittest.TestCase):
     def test_duplicate_id(self):
         r=report(); r["sources"].append(dict(r["sources"][0])); self.assertTrue(gate.validate(r))
     def test_wrong_types(self): self.assertTrue(gate.validate({"sources":[1],"criteria":[None],"decision":"go"}))
+    def test_conditional_cannot_hide_unresolved_must(self):
+        r=report(); r["criteria"][0]["disposition"]="deferred"; r["criteria"][0]["rationale"]="Not achievable"; self.assertTrue(gate.validate(r))
+    def test_delivery_go_requires_completed_must(self):
+        r=report(); r.update(decision="go",coverage="sufficient",gaps=[],phase="delivery"); self.assertTrue(gate.validate(r))
+    def test_delivery_go_with_result_evidence(self):
+        r=report(); r.update(decision="go",coverage="sufficient",gaps=[],phase="delivery")
+        r["criteria"][0].update(result="pass",result_evidence="test output: full line played"); self.assertEqual(gate.validate(r),[])
+    def test_delivery_pass_without_result_evidence(self):
+        r=report(); r.update(phase="delivery"); r["criteria"][0]["result"]="pass"; self.assertTrue(gate.validate(r))
+    def test_hold_allows_failed_must(self):
+        r=report(); r.update(decision="hold",phase="delivery"); r["criteria"][0].update(result="fail",result_evidence="test output: line was interrupted"); self.assertEqual(gate.validate(r),[])
+    def test_invalid_phase_errors(self):
+        r=report(); r["phase"]="imaginary"; self.assertTrue(gate.validate(r))
+    def test_skill_can_be_copied_without_repo(self):
+        root=Path(__file__).parents[1]/"skills/project-preflight"
+        with tempfile.TemporaryDirectory() as td:
+            standalone=Path(td)/"project-preflight"
+            shutil.copytree(root,standalone,ignore=shutil.ignore_patterns("__pycache__"))
+            for md in standalone.rglob("*.md"):
+                for target in re.findall(r"\]\(([^)]+)\)",md.read_text()):
+                    if "://" in target or target.startswith("#"): continue
+                    link=(md.parent/target.split("#")[0]).resolve()
+                    self.assertTrue(link.is_relative_to(standalone.resolve()),target)
+                    self.assertTrue(link.exists(),target)
+            self.assertTrue((standalone/"scripts/check_gate.py").exists())
+            self.assertTrue((standalone/"assets/preflight-example.json").exists())
 if __name__=="__main__": unittest.main()

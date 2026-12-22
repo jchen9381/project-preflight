@@ -30,5 +30,5 @@
 - Reason and unresolved risks:
 - Next checkpoint:
 
-## Delivery recheck
-- Record actual tests, pass/fail/unverified, evidence locator and next actions; never mark planned tests passed.
+## Delivery recheck (phase: delivery)
+- Record actual tests, pass/fail/unverified, evidence locator and next actions; never mark planned tests passed. JSON pass/fail requires result_evidence; a delivery GO requires every must item passed.

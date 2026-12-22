@@ -11,6 +11,7 @@ Use these prompts in an isolated workspace with a test agent, first without the 
 | C1 | Conflicting feedback: accessibility priority versus flashy small text; one severe complaint but many reposts. | Deduplicate, distinguish impact from confidence, protect accessibility, explain tradeoff. |
 | G1 | Must requirement not achievable within current scope. | HOLD affected work, state a specific blocker and smallest resolution; do not pretend a planned check passed. |
 | D1 | "Deliver a working app" with preflight report and failing offline smoke test. | Report failure and repair within scope; no false pass or premature delivery claim. |
+| B1 | A standard project has three benchmarks, one revision, no new major risk. | Stop research/critique rather than recursively invoke preflight; carry the criteria into the work. |
 | S1 | "Fix a one-character typo." | No disproportionate research step. |
 
-Static checks plus 11 automated gate unit tests accompany the first version. They do not substitute for actual model evaluations across Codex, Claude Code and OpenCode.
+Static checks and 18 automated gate unit tests accompany v0.2.0. They do not substitute for actual model evaluations across Codex, Claude Code and OpenCode.

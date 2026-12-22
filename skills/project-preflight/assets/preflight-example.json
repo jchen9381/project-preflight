@@ -1,4 +1,5 @@
 {
+  "phase": "planning",
   "scope": "Fictional tutorial example, intended for the first-time mobile viewer",
   "coverage": "limited",
   "gaps": ["Only two fictional user-supplied feedback entries; no actual public research"],

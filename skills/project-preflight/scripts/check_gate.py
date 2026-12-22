@@ -13,6 +13,9 @@ def validate(report):
         return isinstance(value, str) and value in vals
     if not nonempty(report.get("scope")):
         errors.append("scope is required")
+    phase = report.get("phase", "planning")
+    if not enum(phase, ("planning", "delivery")):
+        errors.append("invalid phase")
     decision = report.get("decision")
     coverage = report.get("coverage")
     if not enum(decision, ("go", "conditional", "hold")):
@@ -77,8 +80,12 @@ def validate(report):
             errors.append(f"{cid}: invalid result")
         if disposition in ("deferred","rejected") and not nonempty(item.get("rationale")):
             errors.append(f"{cid}: rationale required for {disposition}")
-        if decision == "go" and priority == "must" and (disposition != "incorporated" or result == "fail"):
-            errors.append(f"{cid}: unresolved must criterion blocks GO")
+        if decision in ("go", "conditional") and priority == "must" and (disposition != "incorporated" or result == "fail"):
+            errors.append(f"{cid}: unresolved must criterion requires HOLD")
+        if phase == "delivery" and result in ("pass", "fail") and not nonempty(item.get("result_evidence")):
+            errors.append(f"{cid}: delivery pass/fail requires result evidence")
+        if phase == "delivery" and decision == "go" and priority == "must" and result != "pass":
+            errors.append(f"{cid}: delivery GO requires a passed must criterion")
     return errors
 
 def main():
