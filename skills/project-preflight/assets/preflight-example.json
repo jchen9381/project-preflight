@@ -2,15 +2,50 @@
   "phase": "planning",
   "scope": "Fictional tutorial example, intended for the first-time mobile viewer",
   "coverage": "limited",
-  "gaps": ["Only two fictional user-supplied feedback entries; no actual public research"],
+  "gaps": [
+    "Only two fictional user-supplied feedback entries; no actual public research"
+  ],
   "sources": [
-    {"id":"E01","location":"Fictional feedback entry 1","kind":"hypothesis","polarity":"negative","observation":"A setup step is skipped"},
-    {"id":"E02","location":"Fictional feedback entry 2","kind":"hypothesis","polarity":"positive","observation":"Side-by-side demonstration is useful"}
+    {
+      "id": "E01",
+      "location": "Fictional feedback entry 1",
+      "kind": "hypothesis",
+      "polarity": "negative",
+      "observation": "A setup step is skipped"
+    },
+    {
+      "id": "E02",
+      "location": "Fictional feedback entry 2",
+      "kind": "hypothesis",
+      "polarity": "positive",
+      "observation": "Side-by-side demonstration is useful"
+    }
   ],
   "criteria": [
-    {"id":"C01","evidence":["E01"],"priority":"must","requirement":"Show every required setup action","verification":"Reproduce setup from the rough cut alone without additional instructions","disposition":"incorporated","result":"not-run"},
-    {"id":"C02","evidence":["E02"],"priority":"should","requirement":"Keep the before/after comparison","verification":"View on target phone and confirm both views and labels are readable","disposition":"incorporated","result":"not-run"}
+    {
+      "id": "C01",
+      "evidence": [
+        "E01"
+      ],
+      "priority": "must",
+      "requirement": "Show every required setup action",
+      "verification": "Reproduce setup from the rough cut alone without additional instructions",
+      "disposition": "incorporated",
+      "result": "not-run"
+    },
+    {
+      "id": "C02",
+      "evidence": [
+        "E02"
+      ],
+      "priority": "should",
+      "requirement": "Keep the before/after comparison",
+      "verification": "View on target phone and confirm both views and labels are readable",
+      "disposition": "incorporated",
+      "result": "not-run"
+    }
   ],
   "decision": "conditional",
-  "gate_reason": "Fictional examples demonstrate the workflow but need real validation before claiming audience evidence."
+  "gate_reason": "Fictional examples demonstrate the workflow but need real validation before claiming audience evidence.",
+  "next_checkpoint": "Validate the rough cut and obtain real audience evidence"
 }

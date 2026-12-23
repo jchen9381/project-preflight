@@ -1,4 +1,11 @@
 # Changelog
+## v0.3.0
+- Applied an adversarial second review with recorded public reports and local failing tests.
+- Preserve a separate planning baseline and compare it against delivery; reject dropped, added or weakened commitments without explicit revision.
+- Require explicit phase, observation, gate reason and next checkpoint; reject empty conditional reports and simulated planning passes.
+- Add paired reports and 14 regression tests; see migration guidance in README.
+- No extra mandatory service or model eval claims.
+
 ## v0.2.0
 - Applied the skill to itself using real feedback from related public projects.
 - Added bounded quick/standard/deep modes and anti-recursion stopping conditions.

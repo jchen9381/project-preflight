@@ -4,7 +4,7 @@
 
 [English README](README.en.md) · [最新版本 / Latest release](https://github.com/jchen9381/project-preflight/releases/latest)
 
-[Agent Skills](https://agentskills.io/specification) 开放格式 · MIT License · v0.2.0
+[Agent Skills](https://agentskills.io/specification) 开放格式 · MIT License · v0.3.0
 
 这不是一份事后检查清单，而是可以接在视频、编程、策划、教育及商业项目工作流第一步的 AI Skill。它把可查证的好评、差评、失败案例和规范转换成可执行的验收标准，并在制作前修正原方案、交付时复验。
 
@@ -26,7 +26,7 @@ Then ask your agent:
 
 Choose quick / standard / deep mode. Ordinary tiny edits skip full external research. For persistent workflow activation, see [WORKFLOW.md](WORKFLOW.md); installation alone does not guarantee automatic activation.
 
-[真实案例：我们用自己的 Skill 给 v0.1.0 挑刺 → v0.2.0](skills/project-preflight/references/self-preflight.md)
+[真实案例：v0.1 → v0.2](skills/project-preflight/references/self-preflight.md) · [第二轮实战挑刺：v0.2 → v0.3](skills/project-preflight/references/adversarial-review.md)
 
 ### 适用场景
 
@@ -78,9 +78,10 @@ Customer research skills gather feedback; red-team skills attack assumptions. Pr
 ```sh
 python -m unittest discover -s tests -v
 python skills/project-preflight/scripts/check_gate.py skills/project-preflight/assets/preflight-example.json
+python skills/project-preflight/scripts/check_gate.py skills/project-preflight/assets/preflight-delivery-example.json --baseline skills/project-preflight/assets/preflight-example.json
 ```
 
-Optional Python 3 checker validates machine-readable handoff structure and planning/delivery gate consistency, not source authenticity or real-world quality. The skill itself is Markdown and requires no runtime dependency. See [EVALS.md](EVALS.md) for behavioral test prompts and expected outcomes; agent behavior can vary by model and tooling.
+v0.3 支持原始开工基线与交付报告对照，发现删减验收项、降低优先级、偷换验收条件等问题。旧 JSON 用户需明确 phase、补充 observation、gate_reason、next_checkpoint；交付 GO 需要独立保存的 planning JSON。校验器不能证明来源真实或测试确实执行。 The skill itself is Markdown and requires no runtime dependency. See [EVALS.md](EVALS.md) for behavioral test prompts and expected outcomes; agent behavior can vary by model and tooling.
 
 Share reproducible feedback via Issues (don't include personal data, secrets, or copyrighted full texts). See [CONTRIBUTING.md](CONTRIBUTING.md).
 

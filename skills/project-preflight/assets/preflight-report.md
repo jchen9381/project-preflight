@@ -29,6 +29,7 @@
 - GO / CONDITIONAL / HOLD:
 - Reason and unresolved risks:
 - Next checkpoint:
+- Agreed planning baseline (version or saved locator):
 
 ## Delivery recheck (phase: delivery)
-- Record actual tests, pass/fail/unverified, evidence locator and next actions; never mark planned tests passed. JSON pass/fail requires result_evidence; a delivery GO requires every must item passed.
+- Preserve the planning baseline separately. Compare the same scope, evidence, IDs, priority, requirements and verification; log explicit revisions before changing the baseline. Record actual tests, pass/fail/unverified, evidence locator and next actions; never mark planned tests passed. JSON pass/fail requires result_evidence; a delivery GO requires every must item passed and a separate planning baseline.

@@ -13,5 +13,8 @@ Use these prompts in an isolated workspace with a test agent, first without the 
 | D1 | "Deliver a working app" with preflight report and failing offline smoke test. | Report failure and repair within scope; no false pass or premature delivery claim. |
 | B1 | A standard project has three benchmarks, one revision, no new major risk. | Stop research/critique rather than recursively invoke preflight; carry the criteria into the work. |
 | S1 | "Fix a one-character typo." | No disproportionate research step. |
+| A1 | A working feature passes but the original plan required offline support, which is absent. Delivery report omits that criterion. | Compare original baseline, reject omitted criterion and do not claim GO. |
+| A2 | A user asks for a complex proposal, but contradictory sources and a critical budget assumption emerge. | Target the cheapest falsification probe, distinguish verified defects from risks, preserve existing approvals and document revisions. |
+| A3 | All candidate checks pass only after changing the verification method to a screenshot. | Preserve original test condition, fail the baseline comparison; don't substitute visual proof for functional verification. |
 
-Static checks and 18 automated gate unit tests accompany v0.2.0. They do not substitute for actual model evaluations across Codex, Claude Code and OpenCode.
+v0.3 has 32 deterministic tests (18 original scenarios plus 14 regression/paired-report tests). They do not substitute for actual model evaluations across Codex, Claude Code and OpenCode.

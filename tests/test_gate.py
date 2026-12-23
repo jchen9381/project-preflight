@@ -1,4 +1,5 @@
 import importlib.util
+import copy
 import unittest
 import re
 import tempfile
@@ -11,10 +12,11 @@ gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 
 def report():
-    return {"sources":[{"id":"E1","location":"user-supplied fixture #1","kind":"observed","polarity":"negative"}],
+    return {"sources":[{"id":"E1","location":"user-supplied fixture #1","kind":"observed","polarity":"negative","observation":"Replay cuts off audio"}],
             "criteria":[{"id":"C1","evidence":["E1"],"priority":"must","requirement":"Replay starts at first token",
                          "verification":"Play replay twice; listen to full line","disposition":"incorporated","result":"not-run"}],
-            "scope":"Prototype", "coverage":"limited", "gaps":["No other platform data"],"decision":"conditional"}
+            "scope":"Prototype", "coverage":"limited", "gaps":["No other platform data"],"decision":"conditional",
+            "phase":"planning","gate_reason":"Limited evidence","next_checkpoint":"Verify on device"}
 
 class GateTests(unittest.TestCase):
     def test_valid_conditional(self): self.assertEqual(gate.validate(report()), [])
@@ -27,7 +29,7 @@ class GateTests(unittest.TestCase):
     def test_failed_must_blocks_go(self):
         r=report(); r["decision"]="go"; r["coverage"]="sufficient"; r["gaps"]=[]; r["criteria"][0]["result"]="fail"; self.assertTrue(gate.validate(r))
     def test_positive_and_negative_are_accepted(self):
-        r=report(); r["sources"].append({"id":"E2","location":"fixture #2","kind":"observed","polarity":"positive"})
+        r=report(); r["sources"].append({"id":"E2","location":"fixture #2","kind":"observed","polarity":"positive","observation":"Clear feedback"})
         r["criteria"][0]["evidence"].append("E2"); self.assertEqual(gate.validate(r), [])
     def test_hypothesis_is_not_enough_for_go(self):
         r=report(); r["decision"]="go"; r["coverage"]="sufficient"; r["gaps"]=[]; r["sources"][0]["kind"]="hypothesis"; self.assertTrue(gate.validate(r))
@@ -43,8 +45,8 @@ class GateTests(unittest.TestCase):
     def test_delivery_go_requires_completed_must(self):
         r=report(); r.update(decision="go",coverage="sufficient",gaps=[],phase="delivery"); self.assertTrue(gate.validate(r))
     def test_delivery_go_with_result_evidence(self):
-        r=report(); r.update(decision="go",coverage="sufficient",gaps=[],phase="delivery")
-        r["criteria"][0].update(result="pass",result_evidence="test output: full line played"); self.assertEqual(gate.validate(r),[])
+        r=report(); r.update(decision="go",coverage="sufficient",gaps=[]); baseline=copy.deepcopy(r); r["phase"]="delivery"
+        r["criteria"][0].update(result="pass",result_evidence="test output: full line played"); self.assertEqual(gate.validate(r,baseline),[])
     def test_delivery_pass_without_result_evidence(self):
         r=report(); r.update(phase="delivery"); r["criteria"][0]["result"]="pass"; self.assertTrue(gate.validate(r))
     def test_hold_allows_failed_must(self):

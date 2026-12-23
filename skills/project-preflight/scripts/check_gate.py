@@ -1,9 +1,10 @@
 """Validate preflight report structure and conservative launch-gate consistency."""
+import argparse
 import json
 import sys
 from pathlib import Path
 
-def validate(report):
+def validate(report, baseline=None):
     errors = []
     if not isinstance(report, dict):
         return ["report must be a JSON object"]
@@ -13,7 +14,10 @@ def validate(report):
         return isinstance(value, str) and value in vals
     if not nonempty(report.get("scope")):
         errors.append("scope is required")
-    phase = report.get("phase", "planning")
+    for field in ("gate_reason", "next_checkpoint"):
+        if not nonempty(report.get(field)):
+            errors.append(f"{field} is required")
+    phase = report.get("phase")
     if not enum(phase, ("planning", "delivery")):
         errors.append("invalid phase")
     decision = report.get("decision")
@@ -43,16 +47,17 @@ def validate(report):
         if sid in evidences:
             errors.append(f"duplicate source ID: {sid}")
         evidences[sid] = source.get("kind")
-        if not nonempty(source.get("location")):
-            errors.append(f"{sid}: missing location")
+        for field in ("location", "observation"):
+            if not nonempty(source.get(field)):
+                errors.append(f"{sid}: missing {field}")
         if not enum(source.get("kind"), ("observed", "documented", "hypothesis")):
             errors.append(f"{sid}: invalid kind")
         if not enum(source.get("polarity"), ("positive", "negative", "mixed", "neutral")):
             errors.append(f"{sid}: invalid polarity")
     if decision == "go" and not any(k in ("observed","documented") for k in evidences.values()):
         errors.append("GO requires at least one observed or documented source")
-    if decision == "go" and not criteria:
-        errors.append("GO requires acceptance criteria")
+    if decision in ("go", "conditional") and not criteria:
+        errors.append("GO or CONDITIONAL requires acceptance criteria")
     seen = set()
     for i, item in enumerate(criteria):
         if not isinstance(item, dict):
@@ -68,6 +73,8 @@ def validate(report):
         links = item.get("evidence")
         if not isinstance(links, list) or not links or not all(nonempty(x) and x in evidences for x in links):
             errors.append(f"{cid}: link to at least one existing evidence ID")
+        elif len(set(links)) != len(links):
+            errors.append(f"{cid}: duplicate evidence links")
         for field in ("requirement", "verification"):
             if not nonempty(item.get(field)):
                 errors.append(f"{cid}: missing {field}")
@@ -82,26 +89,73 @@ def validate(report):
             errors.append(f"{cid}: rationale required for {disposition}")
         if decision in ("go", "conditional") and priority == "must" and (disposition != "incorporated" or result == "fail"):
             errors.append(f"{cid}: unresolved must criterion requires HOLD")
+        if phase == "planning" and result != "not-run":
+            errors.append(f"{cid}: planning result must be not-run")
         if phase == "delivery" and result in ("pass", "fail") and not nonempty(item.get("result_evidence")):
             errors.append(f"{cid}: delivery pass/fail requires result evidence")
         if phase == "delivery" and decision == "go" and priority == "must" and result != "pass":
             errors.append(f"{cid}: delivery GO requires a passed must criterion")
+    if phase == "delivery":
+        if baseline is None and decision == "go":
+            errors.append("delivery GO requires a separate planning baseline")
+        if baseline is not None:
+            if not isinstance(baseline, dict) or baseline.get("phase") != "planning":
+                errors.append("baseline must be planning")
+            else:
+                baseline_errors = validate(baseline)
+                errors.extend(f"baseline: {error}" for error in baseline_errors)
+                if baseline.get("decision") == "hold" and decision == "go":
+                    errors.append("HOLD baseline must be resolved before delivery GO")
+                if not baseline_errors and not errors:
+                    errors.extend(compare_baseline(baseline, report))
+    elif baseline is not None:
+        errors.append("baseline comparison is for delivery reports only")
+    return errors
+
+def compare_baseline(baseline, delivery):
+    """Compare immutable planning commitments; a revised plan is a new baseline."""
+    errors = []
+    if baseline["scope"] != delivery["scope"]:
+        errors.append("scope changed; use an explicitly revised planning baseline")
+    for collection, label, fields in (
+        ("sources", "evidence", ("location", "kind", "polarity", "observation")),
+        ("criteria", "criterion", ("priority", "requirement", "verification", "disposition", "evidence")),
+    ):
+        before = {item["id"]: item for item in baseline[collection]}
+        after = {item["id"]: item for item in delivery[collection]}
+        for key, item in before.items():
+            if key not in after:
+                errors.append(f"missing baseline {label} {key}")
+                continue
+            for field in fields:
+                a, b = item.get(field), after[key].get(field)
+                if field == "evidence":
+                    a, b = set(a), set(b)
+                if a != b:
+                    errors.append(f"{key}: changed {field}; revise planning baseline explicitly")
+        for key in after.keys() - before.keys():
+            errors.append(f"new {label} {key}; revise planning baseline explicitly")
     return errors
 
 def main():
-    if len(sys.argv) != 2:
-        print("Usage: python check_gate.py report.json", file=sys.stderr)
-        return 2
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("report", type=Path)
+    parser.add_argument("--baseline", type=Path, help="separately saved planning JSON for delivery comparison")
+    args = parser.parse_args()
     try:
-        report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-        errors = validate(report)
+        report = json.loads(args.report.read_text(encoding="utf-8"))
+        baseline = json.loads(args.baseline.read_text(encoding="utf-8")) if args.baseline else None
+        if args.baseline and not isinstance(baseline, dict):
+            print("baseline must be a JSON object", file=sys.stderr)
+            return 1
+        errors = validate(report, baseline)
     except (OSError, ValueError) as exc:
         print(f"Cannot read report: {exc}", file=sys.stderr)
         return 2
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print("Structure and basic gate checks passed. This does not authenticate evidence or certify the project.")
+    print("Structure and gate checks passed. Baseline comparison performed only when provided. This does not authenticate evidence, prove tests ran, or certify the project.")
     return 0
 
 if __name__ == "__main__":

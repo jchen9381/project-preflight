@@ -39,8 +39,9 @@ Quick mode avoids excessive work; standard mode uses a bounded research pass and
 ```sh
 python -m unittest discover -s tests -v
 python skills/project-preflight/scripts/check_gate.py skills/project-preflight/assets/preflight-example.json
+python skills/project-preflight/scripts/check_gate.py skills/project-preflight/assets/preflight-delivery-example.json --baseline skills/project-preflight/assets/preflight-example.json
 ```
 
-The optional checker validates the shape and consistency of a report, not truth or completeness of its sources. Model behavior still varies. See [evaluation cases](EVALS.md) and [contribution guide](CONTRIBUTING.md).
+In v0.3, the optional checker compares delivery to a saved planning baseline to detect deleted or weakened commitments. [See the adversarial self-review](skills/project-preflight/references/adversarial-review.md). For older JSON reports, supply explicit phase, source observation, gate_reason and next_checkpoint; delivery GO requires a separate planning baseline. These checks do not authenticate the baseline or sources, prove tests ran, or establish completeness. Model behavior still varies. See [evaluation cases](EVALS.md) and [contribution guide](CONTRIBUTING.md).
 
 If it helps you catch problems before building, a star or a concrete example in [Issues](https://github.com/jchen9381/project-preflight/issues) helps us improve. MIT licensed.

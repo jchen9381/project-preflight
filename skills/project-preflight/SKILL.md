@@ -3,7 +3,7 @@ name: project-preflight
 description: "Use when starting or substantially revising a project, video, campaign, product, website, software, educational program, policy proposal or business plan, especially when benchmarks, real user feedback, competitor reviews, failure cases, pre-mortems or acceptance criteria are needed. 开工前调研、对标、用户评价、挑刺、验收标准、项目预演。"
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 # Project Preflight | 开工前挑刺
 
@@ -41,7 +41,7 @@ Assign E01, E02... to each distinct usable signal. Record source title and preci
 - **documented:** verified primary policy, report or documented requirement;
 - **hypothesis:** your inference, prediction or test idea, explicitly unverified.
 
-Cluster near-duplicates by underlying issue and independent origin; don't count reposts twice. Distinguish complaints, requests, praise and actual results. Capture minority/high-impact problems and counterexamples, not just top-liked comments. Don't infer population percentages from biased review samples. Note stale versions, marketing claims, ambiguous dates and local-context differences. Label confidence high / medium / low with reasons; confidence is not severity.
+Record the search scope and what was not inspected (e.g. platform, date, sort order, number of accessible comments); explain how the sample was selected, not just the count. For consequential claims, look for disconfirming evidence and distinguish a maintainer reply from the original report. Cluster near-duplicates by underlying issue and independent origin; don't count reposts twice. Distinguish complaints, requests, praise and actual results. Capture minority/high-impact problems and counterexamples, not just top-liked comments. Don't infer population percentages from biased review samples. Note stale versions, marketing claims, ambiguous dates and local-context differences. Label confidence high / medium / low with reasons; confidence is not severity.
 
 If no evidence is accessible, record the coverage as unavailable, work from the brief and explicitly label proposed criteria as hypotheses. Do not present them as researched public opinion.
 
@@ -59,7 +59,7 @@ Write each C01, C02... with the following:
 
 ## 4. Challenge and revise the brief
 
-Steelman the current plan, then ask: If this fails, what plausible failure path caused it? Which assumption matters most? Which user segment is overlooked? What inexpensive test could disprove it? Look for counterevidence. Propose specific fixes, not just criticisms.
+Steelman the current plan, then try to break its most consequential assumptions using the actual evidence and environment. Pick up to three plausible failure paths in standard mode (not a mandatory checklist): state the trigger, failure, user consequence and cheapest feasible falsification probe. Run an authorized cheap probe when possible; record what actually happened. Distinguish a confirmed defect from a risk or preference. If nothing material fails, say so; do not invent issues. Propose specific fixes, not just criticisms.
 
 Resolve conflicts using the user's goal, binding constraints, realistic implementation effort and strength of evidence. Preserve positive qualities while removing drawbacks. Rewrite the brief so every must criterion is reflected in scope or implementation; associate tasks and verification with criterion IDs. Never silently widen the project.
 
@@ -76,16 +76,16 @@ Gate rules (planning phase):
 - HOLD: a missing essential fact, unresolved critical constraint or must criterion cannot be met. Ask only the necessary question or obtain the missing evidence before affected work; independent reversible work may continue.
 - Follow the user's authorization and approval rules regardless of gate. Don't forcibly halt low-risk work simply because a public review is inaccessible. If the user only asked for a preflight report, stop at the report.
 
-Use [report template](assets/preflight-report.md) or the compact equivalent; for durable work save the authoritative report as `preflight.md` in the project documentation (or the user-chosen destination). If already present, update rather than duplicate it. Record the gate reason and explicit next checkpoint. For an automated workflow that wants a machine-checkable handoff, also emit JSON in the format shown in [sample report](assets/preflight-example.json), then run `python scripts/check_gate.py path/to/report.json` from the skill directory. Use `phase: "planning"` for the initial report and `phase: "delivery"` when rechecking. The script checks structure and some gate consistency; it doesn't verify the truth, relevance or completeness of evidence.
+Use [report template](assets/preflight-report.md) or the compact equivalent; for durable work save the authoritative report as `preflight.md` in the project documentation (or the user-chosen destination). Preserve the agreed planning baseline (versioned file or immutable revision) before executing; delivery is a separate result, not an overwrite. Quick mode can preserve the original compact criteria in chat. Record the gate reason and explicit next checkpoint. For automated handoffs, use [sample planning JSON](assets/preflight-example.json) and run `python scripts/check_gate.py path/to/plan.json` from the skill directory. At delivery, use `python scripts/check_gate.py path/to/delivery.json --baseline path/to/plan.json`; see [paired example](assets/preflight-delivery-example.json). The script validates structure and comparison against the supplied baseline, not whether the baseline is authentic, evidence is true, or tests were run.
 
 ## 5. Execute and recheck
 
-Send the revised brief plus stable criterion IDs to the existing video, coding, proposal or other workflow. Preserve its own methods and approvals. At delivery, evaluate actual artifacts against the same criteria; record pass/fail/unverified and concrete evidence. At delivery, attach concrete result evidence (e.g. test-log path, screenshot, observed time) for every pass/fail. Delivery GO requires all must criteria actually passed. An unmet must criterion is HOLD; unverified must items prevent a GO. Correct failures within scope. Do not claim goal achievement where measurement is missing. Re-run a targeted preflight when scope changes or new evidence contradicts earlier assumptions, not at every small step.
+Send the revised brief plus stable criterion IDs to the existing video, coding, proposal or other workflow. Preserve its own methods and approvals. Compare delivery against the original planning baseline: retain evidence IDs, criterion IDs, scope, priority, requirements and verification. Do not drop, downgrade or weaken criteria to obtain GO. If new evidence requires changed criteria, keep the old baseline and record the change, reason and decision before updating; follow user approval rules for material scope changes. Then recheck against the explicitly revised baseline. At delivery, evaluate actual artifacts against the same criteria; record pass/fail/unverified and concrete evidence. Attach concrete result evidence (e.g. test-log path, screenshot, observed time) for every pass/fail. Delivery GO requires all must criteria actually passed. An unmet must criterion is HOLD; unverified must items prevent a GO. Correct failures within scope. Do not claim goal achievement where measurement is missing. Re-run a targeted preflight when scope changes or new evidence contradicts earlier assumptions, not at every small step.
 
 ## Example (fictional feedback; not live research)
 
 A tutorial video has one viewer complaining that a setup step is skipped and another praising its side-by-side demonstration. C01 links the complaint: show each necessary setup action with no cut through the action; verify by reproducing the setup from the rough cut alone. C02 links praise: keep before/after comparison; verify both views are readable on a phone. Revise the shot list before recording, then check the rendered video.
 
-For a complete real example, see [self-preflight report](references/self-preflight.md).
+For real examples, see [v0.2 self-preflight](references/self-preflight.md) and [v0.3 adversarial review](references/adversarial-review.md).
 
 Common mistakes: mistaking a search snippet for a verified comment; summarizing sentiment without changing the plan; turning praise into superficial copying; treating one loud complaint as universal; calling a pending test passed; researching after implementation; claiming no competitor exists after a bounded search.
