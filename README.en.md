@@ -22,6 +22,10 @@ Use `-a claude-code` or `-a opencode` for that client, or download the release a
 
 To opt into default preflight at the start of substantial work, add the [workflow rule](WORKFLOW.md) to your project instructions. Automatic invocation depends on the agent framework; it isn't guaranteed by installing the files.
 
+## v0.4: compact AI instructions, full deliverables
+
+The entrypoint is 7,178 bytes versus 11,936 in v0.3 (39.9% smaller), with essential rules retained and optional references loaded only when needed. [Efficiency audit](skills/project-preflight/references/efficiency-review.md). Text size is not measured runtime or model-specific token savings.
+
 ## What you receive
 
 1. A researched comparison with cited observations, including positives and negatives.

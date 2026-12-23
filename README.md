@@ -4,7 +4,7 @@
 
 [English README](README.en.md) · [最新版本 / Latest release](https://github.com/jchen9381/project-preflight/releases/latest)
 
-[Agent Skills](https://agentskills.io/specification) 开放格式 · MIT License · v0.3.0
+[Agent Skills](https://agentskills.io/specification) 开放格式 · MIT License · v0.4.0
 
 这不是一份事后检查清单，而是可以接在视频、编程、策划、教育及商业项目工作流第一步的 AI Skill。它把可查证的好评、差评、失败案例和规范转换成可执行的验收标准，并在制作前修正原方案、交付时复验。
 
@@ -26,7 +26,11 @@ Then ask your agent:
 
 Choose quick / standard / deep mode. Ordinary tiny edits skip full external research. For persistent workflow activation, see [WORKFLOW.md](WORKFLOW.md); installation alone does not guarantee automatic activation.
 
-[真实案例：v0.1 → v0.2](skills/project-preflight/references/self-preflight.md) · [第二轮实战挑刺：v0.2 → v0.3](skills/project-preflight/references/adversarial-review.md)
+[真实案例：v0.1 → v0.2](skills/project-preflight/references/self-preflight.md) · [第二轮实战挑刺：v0.2 → v0.3](skills/project-preflight/references/adversarial-review.md) · [v0.4 指令精简审计](skills/project-preflight/references/efficiency-review.md)
+
+### v0.4：AI 指令更短，交付不缩水
+
+核心指令由 11,936 降至 7,178 字节（约减少 39.9%）。保留完整研究、验收和交付报告规则；按需读取参考资料。字符/字节节省不等于已实测运行时间或 Token 节省。
 
 ### 适用场景
 
